@@ -26,7 +26,7 @@ if str(ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 
-from sa_insights import store, ui  # noqa: E402
+from sa_insights import analytics, store, ui  # noqa: E402
 from sa_insights.catalog import BY_KEY, HEADLINE, SERIES, short_label  # noqa: E402
 from sa_insights.forecast import infer_frequency  # noqa: E402
 from sa_insights.sources import read_cache  # noqa: E402
@@ -679,6 +679,10 @@ def build() -> Path:
     total_obs = sum(len(s) for s in data.values())
     now = datetime.now(timezone.utc).strftime("%d %B %Y")
 
+    # Visitor analytics for the public mirror. Empty string when POSTHOG_API_KEY
+    # is unset, so a local render stays analytics-free.
+    analytics_snippet = analytics.browser_snippet(surface="pages")
+
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -853,6 +857,7 @@ footer a{{color:var(--muted)}}
   .header-meta{{display:none}}
 }}
 </style>
+{analytics_snippet}
 </head>
 <body>
 <div class="wrap">

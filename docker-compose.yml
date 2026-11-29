@@ -26,6 +26,11 @@ x-common-env: &common-env
   # Read-only Hugging Face token, only needed to raise rate limits when
   # downloading Chronos weights. Never bake this into the image.
   HF_TOKEN: ${HF_TOKEN:-}
+  # PostHog visitor analytics. Empty by default: with no key every analytics
+  # call is a no-op, so local runs send nothing. The project token is a
+  # write-only public key (same one the browser snippet uses), not a secret.
+  POSTHOG_API_KEY: ${POSTHOG_API_KEY:-}
+  POSTHOG_HOST: ${POSTHOG_HOST:-https://eu.i.posthog.com}
 
 services:
   # ---------------------------------------------------------------- web app
@@ -38,7 +43,10 @@ services:
     image: sa-insights:local
     ports:
       - "${APP_PORT:-8501}:8501"
-    environment: *common-env
+    environment:
+      <<: *common-env
+      # Attributes dashboard page views to the Streamlit surface in PostHog.
+      POSTHOG_SURFACE: streamlit
     volumes:
       - sa-data:/data
     restart: unless-stopped
@@ -70,6 +78,8 @@ services:
     command: ["python", "-m", "sa_insights.scheduler"]
     environment:
       <<: *common-env
+      # Attributes page views rendered by this worker's publish to the mirror.
+      POSTHOG_SURFACE: pages
       # 05:15 UTC daily — after SARB and Stats SA overnight publishing.
       REFRESH_CRON: ${REFRESH_CRON:-15 5 * * *}
       # Publishing the static site. GitHub Actions is blocked on this account,

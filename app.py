@@ -15,7 +15,7 @@ import streamlit as st
 
 warnings.filterwarnings("ignore")
 
-from sa_insights import chronos_fm, downloads, refresh, store, tracking, ui
+from sa_insights import analytics, chronos_fm, downloads, refresh, store, tracking, ui
 from sa_insights.chat import present
 from sa_insights.catalog import (
     BY_KEY,
@@ -51,6 +51,15 @@ if "appearance" not in st.session_state:
 
 ui.apply_theme(st.session_state.appearance)
 st.markdown(ui.theme_css(st.session_state.appearance), unsafe_allow_html=True)
+
+# Visitor analytics. Streamlit renders its own index.html, so the PostHog
+# snippet is injected through a zero-height component iframe instead of a
+# <head> edit. No-op (renders nothing) when POSTHOG_API_KEY is unset.
+_analytics_snippet = analytics.browser_snippet(surface="streamlit")
+if _analytics_snippet:
+    import streamlit.components.v1 as _components
+
+    _components.html(_analytics_snippet, height=0)
 
 PROVIDER_LABEL = {
     "worldbank": "World Bank",

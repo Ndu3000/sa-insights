@@ -88,6 +88,29 @@ def _optional_secrets() -> list:
     return []
 
 
+def _analytics_secrets() -> list:
+    """Attach the PostHog secret only if it exists, same contract as Gemini.
+
+    Visitor analytics is optional: without the secret every analytics call is a
+    no-op and the app behaves identically, so its absence must never block a
+    deploy. Create it once with:
+
+        modal secret create posthog-api-key \
+            POSTHOG_API_KEY=phc_... POSTHOG_HOST=https://eu.i.posthog.com
+    """
+    try:
+        existing = {secret.name for secret in modal.Secret.objects.list()}
+    except Exception as exc:  # noqa: BLE001 - never block a deploy on this
+        print(f"deploy: could not list secrets ({exc}); proceeding without analytics")
+        return []
+
+    if "posthog-api-key" in existing:
+        return [modal.Secret.from_name("posthog-api-key")]
+
+    print("deploy: posthog-api-key absent; visitor analytics disabled")
+    return []
+
+
 # --------------------------------------------------------------------------- #
 # Image
 # --------------------------------------------------------------------------- #
@@ -355,7 +378,10 @@ def _publish_with_retry(attempts: int = 3) -> bool:
     volumes={DATA_PATH: data_vol},
     # The token is only ever read from the secret into the process environment;
     # it is never baked into an image layer or printed.
-    secrets=[modal.Secret.from_name("github-token")],
+    # PostHog is optional: its presence only adds visitor analytics to the
+    # published static page.
+    secrets=[modal.Secret.from_name("github-token"), *_analytics_secrets()],
+    env={"POSTHOG_SURFACE": "pages"},
     timeout=60 * 60,
     schedule=modal.Cron(CRON_UTC),
     retries=modal.Retries(max_retries=2, backoff_coefficient=2.0),
@@ -405,7 +431,9 @@ def refresh_and_publish() -> dict:
     image=image,
     volumes={DATA_PATH: data_vol},
     # Optional: improves the chat tab's prose only. Its absence is harmless.
-    secrets=_optional_secrets(),
+    # PostHog (also optional) adds visitor analytics to the dashboard.
+    secrets=[*_optional_secrets(), *_analytics_secrets()],
+    env={"POSTHOG_SURFACE": "streamlit"},
     timeout=60 * 30,
     # Keep a warm container briefly after the last visitor: long enough that a
     # user clicking around does not re-pay the cold start, short enough that an
@@ -467,7 +495,9 @@ def dashboard() -> None:
     # Optional: only used to make the prose read better. With no secret the
     # chatbot still answers correctly from the deterministic composer, so this
     # being absent is a degradation in style, not in capability.
-    secrets=_optional_secrets(),
+    # PostHog (also optional) counts unique chatters server-side.
+    secrets=[*_optional_secrets(), *_analytics_secrets()],
+    env={"POSTHOG_SURFACE": "chat-api"},
     timeout=60 * 10,
     # Short window: each container holds a cached graph and session map, and a
     # question costs well under a second to answer, so there is nothing to keep
@@ -492,6 +522,12 @@ def chat_api() -> None:
     # afterwards has no effect at all. That exact ordering bug once left MLflow
     # empty while the logs cheerfully reported a tracking URL.
     _apply_mlflow_env()
+
+    # Visitor analytics is gated the same way as MLflow: log whether the key
+    # arrived so a missing secret is visible in the logs rather than silent.
+    from sa_insights import analytics
+
+    print(f"analytics: {analytics.status()}", flush=True)
 
     subprocess.Popen(
         [

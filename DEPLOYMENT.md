@@ -429,6 +429,56 @@ series rather than disabling tracking globally.
 
 ---
 
+## Visitor analytics (PostHog)
+
+The question this answers is **"is anyone other than me using the site?"**
+MLflow tracks model runs, not people; it cannot tell one visitor from ten.
+[PostHog](https://posthog.com) (open source, MIT) counts distinct visitors per
+surface on a free EU-cloud project.
+
+Like MLflow tracking, analytics is **gated on `POSTHOG_API_KEY`**. With no key
+set every call is a no-op: a laptop run sends nothing, and a deploy without the
+secret behaves identically.
+
+| Surface | How it is captured | `surface` property |
+|---------|--------------------|--------------------|
+| GitHub Pages mirror | `posthog-js` snippet rendered into `docs/index.html` by `export_pages.py` | `pages` |
+| Streamlit dashboard | same snippet via a zero-height component iframe in `app.py` | `streamlit` |
+| Chat API | server-side `chat_asked` event per question (`sa_insights/analytics.py`) | `chat-api` |
+
+**Privacy posture.** Anonymous visitors are counted, not profiled
+(`person_profiles: 'identified_only'`, `$process_person_profile: false`). The
+chat event carries only the turn's shape — answered/refused, grounded, latency —
+never the question or answer text, and the session id is SHA-256 hashed before
+it leaves the process. PostHog's own bot filter drops automated traffic, so
+crawlers do not inflate the visitor count.
+
+**Setup (one-time):**
+
+1. Create a project at <https://eu.posthog.com> (EU cloud). The project token
+   (`phc_...`) is on Settings → Project → General. It is a write-only public
+   key — the same one the browser snippet uses — not a secret.
+2. Modal: `modal secret create posthog-api-key POSTHOG_API_KEY=phc_... POSTHOG_HOST=https://eu.i.posthog.com`
+   then `modal deploy modal_app.py`. The secret is attached only if it exists,
+   exactly like `gemini-api-key`.
+3. Docker: export `POSTHOG_API_KEY` (and optionally `POSTHOG_HOST`) before
+   `docker compose up`; both are passed through `x-common-env`.
+4. Static mirror: the key must be present when `export_pages.py` runs (the
+   Modal cron and the compose worker both inherit it), then commit `docs/`.
+
+**Reading the answer:** open the project's **Web analytics** dashboard, or run
+
+```bash
+set POSTHOG_PERSONAL_API_KEY=phx_...   # Settings -> User -> Personal API keys
+python scripts/visitor_report.py --days 7
+```
+
+which prints distinct visitors per surface. Your own visits count too — filter
+them out in the PostHog UI ("Filter out internal and test users") or compare
+distinct ids against your own.
+
+---
+
 ## Data freshness
 
 The refresh pipeline is the single path that makes data current:
@@ -519,6 +569,11 @@ uv run python -m sa_insights.scheduler --once
 | `MLFLOW_EXPERIMENT` | `sa-insights-forecasting` | Experiment name |
 | `REFRESH_CRON` | `15 5 * * *` | Worker schedule, UTC |
 | `APP_PORT` / `MLFLOW_PORT` | `8501` / `5000` | Host port mapping |
+| `POSTHOG_API_KEY` | — | PostHog project token (`phc_...`); unset disables all visitor analytics |
+| `POSTHOG_HOST` | `https://eu.i.posthog.com` | PostHog ingest host (EU cloud default) |
+| `POSTHOG_SURFACE` | `sa-insights` | Surface label attached to events; set per deployment (`pages`, `streamlit`, `chat-api`) |
+| `POSTHOG_PROJECT_ID` | `373711` | Project id used by `scripts/visitor_report.py` |
+| `POSTHOG_PERSONAL_API_KEY` | — | Personal key (`phx_...`) for reading events back in `visitor_report.py` |
 
 ---
 

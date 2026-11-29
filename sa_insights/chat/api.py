@@ -24,7 +24,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from .. import tracking
+from .. import analytics, tracking
 from .agent import Agent, Session
 from . import llm, present, tools
 
@@ -205,6 +205,18 @@ def ask(request: AskRequest) -> AskResponse:
         },
         daemon=True,
     ).start()
+
+    # Visitor analytics: count unique chatters without storing what they asked.
+    # Deliberately synchronous, unlike MLflow: Modal freezes the container the
+    # moment the response is returned, which kills a daemon thread before its
+    # POST completes. A single capture is one short HTTP call (3s timeout) and
+    # never raises, so it cannot fail the answer — only add a little latency.
+    analytics.log_chat_turn(
+        session_id=request.session_id,
+        kind=answer.kind,
+        latency_ms=elapsed_ms,
+        grounded=bool(answer.evidence_series),
+    )
 
     payload = answer.as_dict()
     payload["citation_groups"] = [
