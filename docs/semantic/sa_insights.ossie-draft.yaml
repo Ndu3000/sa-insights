@@ -870,7 +870,7 @@ datasets:
   unique_keys:
   - - period
   description: Composite leading business cycle indicator, designed to anticipate turning points. Covers
-    1980-01 to 2026-08.
+    1980-01 to 2026-09.
   ai_context:
     synonyms:
     - leading indicator
@@ -955,8 +955,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "leading_indicator", "label": "Leading indicator", "short_label": "Leading indicator",
       "category": "Growth & Output", "unit": "index (2019=100)", "frequency": "M", "provider": "sarb",
-      "higher_is_better": null, "upstream_indicator": {}, "observations": 560, "first_period": "1980-01-01",
-      "last_period": "2026-08-01", "last_value": 119.6}'
+      "higher_is_better": null, "upstream_indicator": {}, "observations": 561, "first_period": "1980-01-01",
+      "last_period": "2026-09-01", "last_value": 119.29}'
 - name: fct_real_gdp_q
   source: sa_insights.fct_real_gdp_q
   primary_key:
@@ -1158,7 +1158,7 @@ datasets:
   unique_keys:
   - - period
   description: Producer price inflation, year-on-year. Leads consumer inflation through the supply chain.
-    Covers 2000-01 to 2026-09.
+    Covers 2000-01 to 2026-10.
   ai_context:
     synonyms:
     - ppi inflation (yoy)
@@ -1244,8 +1244,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "ppi_yoy", "label": "PPI inflation (YoY)", "short_label": "PPI inflation (YoY)",
       "category": "Prices", "unit": "%", "frequency": "M", "provider": "sarb", "higher_is_better": false,
-      "upstream_indicator": {}, "observations": 321, "first_period": "2000-01-01", "last_period": "2026-09-01",
-      "last_value": 6.1836}'
+      "upstream_indicator": {}, "observations": 322, "first_period": "2000-01-01", "last_period": "2026-10-01",
+      "last_value": 8.1238}'
 - name: fct_cpi_index
   source: sa_insights.fct_cpi_index
   primary_key:
@@ -2016,8 +2016,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "usd_zar", "label": "Rand per US dollar", "short_label": "Rand / USD", "category":
       "External Sector", "unit": "ZAR", "frequency": "D", "provider": "sarb", "higher_is_better": false,
-      "upstream_indicator": {}, "observations": 6719, "first_period": "2000-01-04", "last_period": "2026-11-19",
-      "last_value": 17.2532}'
+      "upstream_indicator": {}, "observations": 6725, "first_period": "2000-01-04", "last_period": "2026-11-27",
+      "last_value": 17.3544}'
 - name: fct_reer
   source: sa_insights.fct_reer
   primary_key:
@@ -2408,7 +2408,7 @@ datasets:
   unique_keys:
   - - period
   description: FTSE/JSE Africa all-share benchmark, as published by the SARB. Replaces the frozen IMF
-    mirror, which stopped updating in early 2025. Covers 2007-03 to 2026-09.
+    mirror, which stopped updating in early 2025. Covers 2007-03 to 2026-10.
   ai_context:
     synonyms:
     - jse all-share index
@@ -2498,8 +2498,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "equity_index", "label": "JSE all-share index", "short_label": "JSE index",
       "category": "Markets", "unit": "index", "frequency": "M", "provider": "sarb", "higher_is_better":
-      true, "upstream_indicator": {}, "observations": 235, "first_period": "2007-03-01", "last_period":
-      "2026-09-01", "last_value": 196.8675}'
+      true, "upstream_indicator": {}, "observations": 236, "first_period": "2007-03-01", "last_period":
+      "2026-10-01", "last_value": 192.3494}'
 - name: fct_govt_debt
   source: sa_insights.fct_govt_debt
   primary_key:
@@ -3909,7 +3909,7 @@ metrics:
     as each fact's observation_count metric.
 custom_extensions:
 - vendor_name: SA_INSIGHTS
-  data: '{"generated_at": "2026-11-20T05:20:51+00:00", "document_version": "0.2.0.dev0", "series_count":
+  data: '{"generated_at": "2026-11-29T12:59:06+00:00", "document_version": "0.2.0.dev0", "series_count":
     35, "generator": "scripts/build_semantic_model.py", "note": "0.1.1 is the released shape (semantic_model
     array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema
     is unstable."}'
