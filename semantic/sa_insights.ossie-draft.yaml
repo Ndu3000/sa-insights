@@ -204,7 +204,7 @@ datasets:
   - - period
   description: Year-on-year growth in real GDP, computed from the SARB's quarterly constant-price GDP
     series. Quarterly and current, rather than the World Bank's annual figure which lags a year. Covers
-    1991-01 to 2026-04.
+    1991-01 to 2026-07.
   ai_context:
     synonyms:
     - gdp growth (yoy)
@@ -294,8 +294,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "gdp_growth", "label": "GDP growth (YoY)", "short_label": "GDP growth", "category":
       "Growth & Output", "unit": "%", "frequency": "Q", "provider": "derived", "higher_is_better": true,
-      "upstream_indicator": {}, "observations": 142, "first_period": "1991-01-01", "last_period": "2026-04-01",
-      "last_value": 0.8548572486386741}'
+      "upstream_indicator": {}, "observations": 143, "first_period": "1991-01-01", "last_period": "2026-07-01",
+      "last_value": 1.2467288417063127}'
 - name: fct_gdp_ytd
   source: sa_insights.fct_gdp_ytd
   primary_key:
@@ -304,7 +304,7 @@ datasets:
   - - period
   description: 'Year-to-date growth in real GDP: cumulative output so far this calendar year against the
     same span of last year. Complements the single-quarter YoY figure, which one strong quarter can flatter.
-    Covers 1991-01 to 2026-04.'
+    Covers 1991-01 to 2026-07.'
   ai_context:
     synonyms:
     - gdp growth (ytd)
@@ -390,8 +390,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "gdp_ytd", "label": "GDP growth (YTD)", "short_label": "GDP growth (YTD)", "category":
       "Growth & Output", "unit": "%", "frequency": "Q", "provider": "derived", "higher_is_better": true,
-      "upstream_indicator": {}, "observations": 142, "first_period": "1991-01-01", "last_period": "2026-04-01",
-      "last_value": 1.3782972902194324}'
+      "upstream_indicator": {}, "observations": 143, "first_period": "1991-01-01", "last_period": "2026-07-01",
+      "last_value": 1.4451486032015515}'
 - name: fct_gdp_per_capita
   source: sa_insights.fct_gdp_per_capita
   primary_key:
@@ -776,7 +776,7 @@ datasets:
   - period
   unique_keys:
   - - period
-  description: Total new vehicle sales index — a timely read on household demand. Covers 1980-01 to 2026-10.
+  description: Total new vehicle sales index — a timely read on household demand. Covers 1980-01 to 2026-11.
   ai_context:
     synonyms:
     - new vehicle sales
@@ -861,8 +861,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "vehicle_sales", "label": "New vehicle sales", "short_label": "New vehicle sales",
       "category": "Growth & Output", "unit": "index (2019=100)", "frequency": "M", "provider": "sarb",
-      "higher_is_better": null, "upstream_indicator": {}, "observations": 562, "first_period": "1980-01-01",
-      "last_period": "2026-10-01", "last_value": 128.6173}'
+      "higher_is_better": null, "upstream_indicator": {}, "observations": 563, "first_period": "1980-01-01",
+      "last_period": "2026-11-01", "last_value": 118.5295}'
 - name: fct_leading_indicator
   source: sa_insights.fct_leading_indicator
   primary_key:
@@ -964,7 +964,7 @@ datasets:
   unique_keys:
   - - period
   description: Quarterly GDP at constant prices, seasonally adjusted, as published by the SARB. Preferred
-    over the FRED mirror, which lags a quarter behind the primary publisher. Covers 1990-01 to 2026-04.
+    over the FRED mirror, which lags a quarter behind the primary publisher. Covers 1990-01 to 2026-07.
   ai_context:
     synonyms:
     - real gdp (quarterly)
@@ -1051,8 +1051,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "real_gdp_q", "label": "Real GDP (quarterly)", "short_label": "Real GDP", "category":
       "Growth & Output", "unit": "R million", "frequency": "Q", "provider": "sarb", "higher_is_better":
-      true, "upstream_indicator": {}, "observations": 146, "first_period": "1990-01-01", "last_period":
-      "2026-04-01", "last_value": 4754800.1111}'
+      true, "upstream_indicator": {}, "observations": 147, "first_period": "1990-01-01", "last_period":
+      "2026-07-01", "last_value": 7239065.1499}'
 - name: fct_cpi_yoy
   source: sa_insights.fct_cpi_yoy
   primary_key:
@@ -1637,7 +1637,7 @@ datasets:
   unique_keys:
   - - period
   description: SARB policy rate (repo rate) set by the Monetary Policy Committee. Daily observations collapsed
-    to month-end. Covers 2001-12 to 2026-11.
+    to month-end. Covers 2001-12 to 2026-12.
   ai_context:
     synonyms:
     - policy rate
@@ -1726,7 +1726,7 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "policy_rate", "label": "Policy rate", "short_label": "Repo rate", "category":
       "Money & Rates", "unit": "%", "frequency": "M", "provider": "sarb", "higher_is_better": false, "upstream_indicator":
-      {}, "observations": 300, "first_period": "2001-12-01", "last_period": "2026-11-01", "last_value":
+      {}, "observations": 301, "first_period": "2001-12-01", "last_period": "2026-12-01", "last_value":
       7.25}'
 - name: fct_lending_rate
   source: sa_insights.fct_lending_rate
@@ -1735,7 +1735,7 @@ datasets:
   unique_keys:
   - - period
   description: 'Prime overdraft lending rate. Source: SARB, updated with each MPC decision. Covers 2002-01
-    to 2026-11.'
+    to 2026-12.'
   ai_context:
     synonyms:
     - prime lending rate
@@ -1822,8 +1822,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "lending_rate", "label": "Prime lending rate", "short_label": "Lending rate",
       "category": "Money & Rates", "unit": "%", "frequency": "M", "provider": "sarb", "higher_is_better":
-      false, "upstream_indicator": {}, "observations": 299, "first_period": "2002-01-01", "last_period":
-      "2026-11-01", "last_value": 10.75}'
+      false, "upstream_indicator": {}, "observations": 300, "first_period": "2002-01-01", "last_period":
+      "2026-12-01", "last_value": 10.75}'
 - name: fct_bond_yield
   source: sa_insights.fct_bond_yield
   primary_key:
@@ -1926,7 +1926,7 @@ datasets:
   unique_keys:
   - - period
   description: Official SARB reference rate, every business day. Higher means a weaker rand. Covers 2000-01
-    to 2026-11.
+    to 2026-12.
   ai_context:
     synonyms:
     - rand per us dollar
@@ -2016,8 +2016,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "usd_zar", "label": "Rand per US dollar", "short_label": "Rand / USD", "category":
       "External Sector", "unit": "ZAR", "frequency": "D", "provider": "sarb", "higher_is_better": false,
-      "upstream_indicator": {}, "observations": 6726, "first_period": "2000-01-04", "last_period": "2026-11-30",
-      "last_value": 17.4035}'
+      "upstream_indicator": {}, "observations": 6727, "first_period": "2000-01-04", "last_period": "2026-12-01",
+      "last_value": 17.3128}'
 - name: fct_reer
   source: sa_insights.fct_reer
   primary_key:
@@ -3909,7 +3909,7 @@ metrics:
     as each fact's observation_count metric.
 custom_extensions:
 - vendor_name: SA_INSIGHTS
-  data: '{"generated_at": "2026-12-01T05:19:09+00:00", "document_version": "0.2.0.dev0", "series_count":
+  data: '{"generated_at": "2026-12-02T05:21:10+00:00", "document_version": "0.2.0.dev0", "series_count":
     35, "generator": "scripts/build_semantic_model.py", "note": "0.1.1 is the released shape (semantic_model
     array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema
     is unstable."}'
