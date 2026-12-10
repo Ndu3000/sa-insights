@@ -494,7 +494,7 @@ datasets:
   unique_keys:
   - - period
   description: 'Volume of retail trade at constant prices. Source: SARB, updated monthly. Covers 1980-01
-    to 2026-09.'
+    to 2026-10.'
   ai_context:
     synonyms:
     - retail trade
@@ -579,8 +579,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "retail_sales", "label": "Retail trade", "short_label": "Retail trade", "category":
       "Growth & Output", "unit": "index (2019=100)", "frequency": "M", "provider": "sarb", "higher_is_better":
-      null, "upstream_indicator": {}, "observations": 561, "first_period": "1980-01-01", "last_period":
-      "2026-09-01", "last_value": 108.1278}'
+      null, "upstream_indicator": {}, "observations": 562, "first_period": "1980-01-01", "last_period":
+      "2026-10-01", "last_value": 107.9556}'
 - name: fct_manufacturing
   source: sa_insights.fct_manufacturing
   primary_key:
@@ -2016,8 +2016,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "usd_zar", "label": "Rand per US dollar", "short_label": "Rand / USD", "category":
       "External Sector", "unit": "ZAR", "frequency": "D", "provider": "sarb", "higher_is_better": false,
-      "upstream_indicator": {}, "observations": 6732, "first_period": "2000-01-04", "last_period": "2026-12-08",
-      "last_value": 17.4049}'
+      "upstream_indicator": {}, "observations": 6733, "first_period": "2000-01-04", "last_period": "2026-12-09",
+      "last_value": 17.439}'
 - name: fct_reer
   source: sa_insights.fct_reer
   primary_key:
@@ -3909,7 +3909,7 @@ metrics:
     as each fact's observation_count metric.
 custom_extensions:
 - vendor_name: SA_INSIGHTS
-  data: '{"generated_at": "2026-12-09T05:17:34+00:00", "document_version": "0.2.0.dev0", "series_count":
+  data: '{"generated_at": "2026-12-10T05:18:53+00:00", "document_version": "0.2.0.dev0", "series_count":
     35, "generator": "scripts/build_semantic_model.py", "note": "0.1.1 is the released shape (semantic_model
     array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema
     is unstable."}'
