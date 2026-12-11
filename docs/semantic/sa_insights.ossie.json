@@ -897,7 +897,7 @@
               "period"
             ]
           ],
-          "description": "Manufacturing production index. Source: SARB, updated monthly. Covers 1980-01 to 2026-09.",
+          "description": "Manufacturing production index. Source: SARB, updated monthly. Covers 1980-01 to 2026-10.",
           "ai_context": {
             "synonyms": [
               "manufacturing output",
@@ -1026,7 +1026,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"manufacturing\", \"label\": \"Manufacturing output\", \"short_label\": \"Manufacturing\", \"category\": \"Growth & Output\", \"unit\": \"index (2019=100)\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 561, \"first_period\": \"1980-01-01\", \"last_period\": \"2026-09-01\", \"last_value\": 89.5}"
+              "data": "{\"series_key\": \"manufacturing\", \"label\": \"Manufacturing output\", \"short_label\": \"Manufacturing\", \"category\": \"Growth & Output\", \"unit\": \"index (2019=100)\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 562, \"first_period\": \"1980-01-01\", \"last_period\": \"2026-10-01\", \"last_value\": 90.5}"
             }
           ]
         },
@@ -1041,7 +1041,7 @@
               "period"
             ]
           ],
-          "description": "Gold mining production volume index. Source: SARB, updated monthly. Covers 1980-01 to 2026-09.",
+          "description": "Gold mining production volume index. Source: SARB, updated monthly. Covers 1980-01 to 2026-10.",
           "ai_context": {
             "synonyms": [
               "mining output",
@@ -1170,7 +1170,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"mining\", \"label\": \"Mining output\", \"short_label\": \"Mining\", \"category\": \"Growth & Output\", \"unit\": \"index (2019=100)\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 561, \"first_period\": \"1980-01-01\", \"last_period\": \"2026-09-01\", \"last_value\": 81.7}"
+              "data": "{\"series_key\": \"mining\", \"label\": \"Mining output\", \"short_label\": \"Mining\", \"category\": \"Growth & Output\", \"unit\": \"index (2019=100)\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 562, \"first_period\": \"1980-01-01\", \"last_period\": \"2026-10-01\", \"last_value\": 75.9}"
             }
           ]
         },
@@ -3057,7 +3057,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6733, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-09\", \"last_value\": 17.439}"
+              "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6734, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-10\", \"last_value\": 17.4609}"
             }
           ]
         },
@@ -5946,7 +5946,7 @@
       "custom_extensions": [
         {
           "vendor_name": "SA_INSIGHTS",
-          "data": "{\"generated_at\": \"2026-12-10T05:18:53+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
+          "data": "{\"generated_at\": \"2026-12-11T05:18:19+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
         }
       ]
     }
