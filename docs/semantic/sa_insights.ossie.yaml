@@ -1062,7 +1062,7 @@ semantic_model:
     unique_keys:
     - - period
     description: Consumer price inflation, year-on-year. Published by Stats SA and carried on the SARB
-      Web API, which updates it within days of release. Covers 2000-01 to 2026-10.
+      Web API, which updates it within days of release. Covers 2000-01 to 2026-11.
     ai_context:
       synonyms:
       - cpi inflation (yoy)
@@ -1151,8 +1151,8 @@ semantic_model:
     - vendor_name: SA_INSIGHTS
       data: '{"series_key": "cpi_yoy", "label": "CPI inflation (YoY)", "short_label": "Inflation", "category":
         "Prices", "unit": "%", "frequency": "M", "provider": "sarb", "higher_is_better": false, "upstream_indicator":
-        {}, "observations": 322, "first_period": "2000-01-01", "last_period": "2026-10-01", "last_value":
-        5.2}'
+        {}, "observations": 323, "first_period": "2000-01-01", "last_period": "2026-11-01", "last_value":
+        5.4}'
   - name: fct_ppi_yoy
     source: sa_insights.fct_ppi_yoy
     primary_key:
@@ -1255,7 +1255,7 @@ semantic_model:
     unique_keys:
     - - period
     description: Consumer price index level, all items, as published by the SARB (2021=100 base). Current
-      to within two months of release. Covers 2000-01 to 2026-10.
+      to within two months of release. Covers 2000-01 to 2026-11.
     ai_context:
       synonyms:
       - cpi (all items)
@@ -1341,8 +1341,8 @@ semantic_model:
     - vendor_name: SA_INSIGHTS
       data: '{"series_key": "cpi_index", "label": "CPI (all items)", "short_label": "CPI", "category":
         "Prices", "unit": "index", "frequency": "M", "provider": "sarb", "higher_is_better": null, "upstream_indicator":
-        {}, "observations": 322, "first_period": "2000-01-01", "last_period": "2026-10-01", "last_value":
-        108.9}'
+        {}, "observations": 323, "first_period": "2000-01-01", "last_period": "2026-11-01", "last_value":
+        109.0}'
   - name: fct_inflation_annual
     source: sa_insights.fct_inflation_annual
     primary_key:
@@ -2018,8 +2018,8 @@ semantic_model:
     - vendor_name: SA_INSIGHTS
       data: '{"series_key": "usd_zar", "label": "Rand per US dollar", "short_label": "Rand / USD", "category":
         "External Sector", "unit": "ZAR", "frequency": "D", "provider": "sarb", "higher_is_better": false,
-        "upstream_indicator": {}, "observations": 6736, "first_period": "2000-01-04", "last_period": "2026-12-14",
-        "last_value": 17.5897}'
+        "upstream_indicator": {}, "observations": 6737, "first_period": "2000-01-04", "last_period": "2026-12-15",
+        "last_value": 17.5563}'
   - name: fct_reer
     source: sa_insights.fct_reer
     primary_key:
@@ -3911,7 +3911,7 @@ semantic_model:
       as each fact's observation_count metric.
   custom_extensions:
   - vendor_name: SA_INSIGHTS
-    data: '{"generated_at": "2026-12-15T05:18:03+00:00", "document_version": "0.1.1", "series_count":
+    data: '{"generated_at": "2026-12-16T05:18:13+00:00", "document_version": "0.1.1", "series_count":
       35, "generator": "scripts/build_semantic_model.py", "note": "0.1.1 is the released shape (semantic_model
       array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema
       is unstable."}'
