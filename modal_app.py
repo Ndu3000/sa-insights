@@ -67,48 +67,29 @@ data_vol = modal.Volume.from_name("sa-insights-data", create_if_missing=True)
 mlflow_vol = modal.Volume.from_name("sa-insights-mlflow", create_if_missing=True)
 
 
-def _optional_secrets() -> list:
-    """Attach the Gemini secret only if it actually exists in the workspace.
-
-    Modal validates named secrets at *deploy* time, not when ``from_name`` runs,
-    so a bare try/except around the lookup is useless — the exception surfaces
-    later and fails the whole deploy. Listing first is the only reliable check.
-    The model is a nicety here, so its absence must never block shipping.
-    """
-    try:
-        existing = {secret.name for secret in modal.Secret.objects.list()}
-    except Exception as exc:  # noqa: BLE001 - never block a deploy on this
-        print(f"deploy: could not list secrets ({exc}); proceeding without Gemini")
-        return []
-
-    if "gemini-api-key" in existing:
-        return [modal.Secret.from_name("gemini-api-key")]
-
-    print("deploy: gemini-api-key absent; chat uses the deterministic composer")
-    return []
-
-
-def _analytics_secrets() -> list:
-    """Attach the PostHog secret only if it exists, same contract as Gemini.
-
-    Visitor analytics is optional: without the secret every analytics call is a
-    no-op and the app behaves identically, so its absence must never block a
-    deploy. Create it once with:
-
-        modal secret create posthog-api-key \
-            POSTHOG_API_KEY=phc_... POSTHOG_HOST=https://eu.i.posthog.com
-    """
-    try:
-        existing = {secret.name for secret in modal.Secret.objects.list()}
-    except Exception as exc:  # noqa: BLE001 - never block a deploy on this
-        print(f"deploy: could not list secrets ({exc}); proceeding without analytics")
-        return []
-
-    if "posthog-api-key" in existing:
-        return [modal.Secret.from_name("posthog-api-key")]
-
-    print("deploy: posthog-api-key absent; visitor analytics disabled")
-    return []
+# Secrets are referenced unconditionally, never looked up at import time.
+#
+# The previous version listed workspace secrets (modal.Secret.objects.list())
+# and attached each one only if present. That listing works on the deploying
+# machine but is unavailable inside containers ("SecretList is not available
+# inside containers"), so the module imported there produced FEWER secret
+# dependencies than the deploy registered — and every container crash-looped
+# with "Function has N dependencies but container got M object ids". Modal
+# requires the object graph to be identical locally and remotely; a workspace
+# query at import time breaks that invariant.
+#
+# from_name() is lazy: it creates no dependency difference between environments
+# and Modal validates existence at deploy time, failing loudly if a secret is
+# missing. Optionality lives at *runtime* instead: the chat falls back to the
+# deterministic composer without GEMINI_API_KEY, and analytics is a no-op
+# without POSTHOG_API_KEY. Both secrets must exist in the workspace; create
+# them once with:
+#
+#     modal secret create gemini-api-key GEMINI_API_KEY=...
+#     modal secret create posthog-api-key \
+#         POSTHOG_API_KEY=phc_... POSTHOG_HOST=https://eu.i.posthog.com
+gemini_secret = modal.Secret.from_name("gemini-api-key")
+posthog_secret = modal.Secret.from_name("posthog-api-key")
 
 
 # --------------------------------------------------------------------------- #
@@ -380,7 +361,7 @@ def _publish_with_retry(attempts: int = 3) -> bool:
     # it is never baked into an image layer or printed.
     # PostHog is optional: its presence only adds visitor analytics to the
     # published static page.
-    secrets=[modal.Secret.from_name("github-token"), *_analytics_secrets()],
+    secrets=[modal.Secret.from_name("github-token"), posthog_secret],
     env={"POSTHOG_SURFACE": "pages"},
     timeout=60 * 60,
     schedule=modal.Cron(CRON_UTC),
@@ -430,9 +411,9 @@ def refresh_and_publish() -> dict:
 @app.function(
     image=image,
     volumes={DATA_PATH: data_vol},
-    # Optional: improves the chat tab's prose only. Its absence is harmless.
-    # PostHog (also optional) adds visitor analytics to the dashboard.
-    secrets=[*_optional_secrets(), *_analytics_secrets()],
+    # Gemini improves the chat tab's prose only; PostHog adds visitor
+    # analytics. Both degrade gracefully at runtime if their keys are empty.
+    secrets=[gemini_secret, posthog_secret],
     env={"POSTHOG_SURFACE": "streamlit"},
     timeout=60 * 30,
     # Keep a warm container briefly after the last visitor: long enough that a
@@ -492,11 +473,10 @@ def dashboard() -> None:
     # The chat reads the warehouse, so it needs the same Volume the refresh
     # writes. Without it every question would refuse: no data, nothing to say.
     volumes={DATA_PATH: data_vol},
-    # Optional: only used to make the prose read better. With no secret the
-    # chatbot still answers correctly from the deterministic composer, so this
-    # being absent is a degradation in style, not in capability.
-    # PostHog (also optional) counts unique chatters server-side.
-    secrets=[*_optional_secrets(), *_analytics_secrets()],
+    # Gemini only improves the prose: with no key the chatbot still answers
+    # correctly from the deterministic composer. PostHog counts unique
+    # chatters server-side and is a no-op without its key.
+    secrets=[gemini_secret, posthog_secret],
     env={"POSTHOG_SURFACE": "chat-api"},
     timeout=60 * 10,
     # Short window: each container holds a cached graph and session map, and a
@@ -552,7 +532,7 @@ def chat_api() -> None:
     # phrasing path is exercised. Evaluating only the deterministic composer
     # would miss the regressions that actually appeared, which were all in the
     # model's reading of the facts.
-    secrets=_optional_secrets(),
+    secrets=[gemini_secret],
     timeout=60 * 30,
     # 06:00 UTC, after the 05:15 refresh, so the suite runs against fresh data
     # rather than yesterday's warehouse.
