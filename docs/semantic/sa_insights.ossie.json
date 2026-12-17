@@ -739,7 +739,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"gdp_per_capita\", \"label\": \"GDP per capita\", \"short_label\": \"GDP per head\", \"category\": \"Growth & Output\", \"unit\": \"US$ (2015)\", \"frequency\": \"A\", \"provider\": \"worldbank\", \"higher_is_better\": true, \"upstream_indicator\": \"NY.GDP.PCAP.KD\", \"observations\": 66, \"first_period\": \"1960-01-01\", \"last_period\": \"2025-01-01\", \"last_value\": 5713.1191878767}"
+              "data": "{\"series_key\": \"gdp_per_capita\", \"label\": \"GDP per capita\", \"short_label\": \"GDP per head\", \"category\": \"Growth & Output\", \"unit\": \"US$ (2015)\", \"frequency\": \"A\", \"provider\": \"worldbank\", \"higher_is_better\": true, \"upstream_indicator\": \"NY.GDP.PCAP.KD\", \"observations\": 66, \"first_period\": \"1960-01-01\", \"last_period\": \"2025-01-01\", \"last_value\": 5629.45656718487}"
             }
           ]
         },
@@ -3636,7 +3636,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"current_account\", \"label\": \"Current account balance\", \"short_label\": \"Current acct\", \"category\": \"External Sector\", \"unit\": \"% of GDP\", \"frequency\": \"A\", \"provider\": \"worldbank\", \"higher_is_better\": null, \"upstream_indicator\": \"BN.CAB.XOKA.GD.ZS\", \"observations\": 66, \"first_period\": \"1960-01-01\", \"last_period\": \"2025-01-01\", \"last_value\": -0.422766754018983}"
+              "data": "{\"series_key\": \"current_account\", \"label\": \"Current account balance\", \"short_label\": \"Current acct\", \"category\": \"External Sector\", \"unit\": \"% of GDP\", \"frequency\": \"A\", \"provider\": \"worldbank\", \"higher_is_better\": null, \"upstream_indicator\": \"BN.CAB.XOKA.GD.ZS\", \"observations\": 66, \"first_period\": \"1960-01-01\", \"last_period\": \"2025-01-01\", \"last_value\": -0.401636829103701}"
             }
           ]
         },
@@ -3931,7 +3931,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"govt_debt\", \"label\": \"Gross government debt\", \"short_label\": \"Govt debt\", \"category\": \"Government\", \"unit\": \"% of GDP\", \"frequency\": \"A\", \"provider\": \"worldbank\", \"higher_is_better\": false, \"upstream_indicator\": \"GC.DOD.TOTL.GD.ZS\", \"observations\": 21, \"first_period\": \"1990-01-01\", \"last_period\": \"2024-01-01\", \"last_value\": 82.7627080034486}"
+              "data": "{\"series_key\": \"govt_debt\", \"label\": \"Gross government debt\", \"short_label\": \"Govt debt\", \"category\": \"Government\", \"unit\": \"% of GDP\", \"frequency\": \"A\", \"provider\": \"worldbank\", \"higher_is_better\": false, \"upstream_indicator\": \"GC.DOD.TOTL.GD.ZS\", \"observations\": 21, \"first_period\": \"1990-01-01\", \"last_period\": \"2024-01-01\", \"last_value\": 78.9836369154339}"
             }
           ]
         },
@@ -5946,7 +5946,7 @@
       "custom_extensions": [
         {
           "vendor_name": "SA_INSIGHTS",
-          "data": "{\"generated_at\": \"2026-12-16T05:18:13+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
+          "data": "{\"generated_at\": \"2026-12-17T06:59:16+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
         }
       ]
     }
