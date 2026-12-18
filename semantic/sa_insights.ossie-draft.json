@@ -1761,7 +1761,7 @@
           "period"
         ]
       ],
-      "description": "Producer price inflation, year-on-year. Leads consumer inflation through the supply chain. Covers 2000-01 to 2026-10.",
+      "description": "Producer price inflation, year-on-year. Leads consumer inflation through the supply chain. Covers 2000-01 to 2026-11.",
       "ai_context": {
         "synonyms": [
           "ppi inflation (yoy)"
@@ -1890,7 +1890,7 @@
       "custom_extensions": [
         {
           "vendor_name": "SA_INSIGHTS",
-          "data": "{\"series_key\": \"ppi_yoy\", \"label\": \"PPI inflation (YoY)\", \"short_label\": \"PPI inflation (YoY)\", \"category\": \"Prices\", \"unit\": \"%\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 322, \"first_period\": \"2000-01-01\", \"last_period\": \"2026-10-01\", \"last_value\": 8.1238}"
+          "data": "{\"series_key\": \"ppi_yoy\", \"label\": \"PPI inflation (YoY)\", \"short_label\": \"PPI inflation (YoY)\", \"category\": \"Prices\", \"unit\": \"%\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 323, \"first_period\": \"2000-01-01\", \"last_period\": \"2026-11-01\", \"last_value\": 7.9304}"
         }
       ]
     },
@@ -3055,7 +3055,7 @@
       "custom_extensions": [
         {
           "vendor_name": "SA_INSIGHTS",
-          "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6737, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-15\", \"last_value\": 17.5563}"
+          "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6738, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-17\", \"last_value\": 17.6844}"
         }
       ]
     },
@@ -5944,7 +5944,7 @@
   "custom_extensions": [
     {
       "vendor_name": "SA_INSIGHTS",
-      "data": "{\"generated_at\": \"2026-12-17T06:59:35+00:00\", \"document_version\": \"0.2.0.dev0\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
+      "data": "{\"generated_at\": \"2026-12-18T05:17:21+00:00\", \"document_version\": \"0.2.0.dev0\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
     }
   ]
 }
