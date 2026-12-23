@@ -870,7 +870,7 @@ datasets:
   unique_keys:
   - - period
   description: Composite leading business cycle indicator, designed to anticipate turning points. Covers
-    1980-01 to 2026-09.
+    1980-01 to 2026-10.
   ai_context:
     synonyms:
     - leading indicator
@@ -955,8 +955,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "leading_indicator", "label": "Leading indicator", "short_label": "Leading indicator",
       "category": "Growth & Output", "unit": "index (2019=100)", "frequency": "M", "provider": "sarb",
-      "higher_is_better": null, "upstream_indicator": {}, "observations": 561, "first_period": "1980-01-01",
-      "last_period": "2026-09-01", "last_value": 119.29}'
+      "higher_is_better": null, "upstream_indicator": {}, "observations": 562, "first_period": "1980-01-01",
+      "last_period": "2026-10-01", "last_value": 120.04}'
 - name: fct_real_gdp_q
   source: sa_insights.fct_real_gdp_q
   primary_key:
@@ -2016,8 +2016,8 @@ datasets:
   - vendor_name: SA_INSIGHTS
     data: '{"series_key": "usd_zar", "label": "Rand per US dollar", "short_label": "Rand / USD", "category":
       "External Sector", "unit": "ZAR", "frequency": "D", "provider": "sarb", "higher_is_better": false,
-      "upstream_indicator": {}, "observations": 6740, "first_period": "2000-01-04", "last_period": "2026-12-21",
-      "last_value": 17.7491}'
+      "upstream_indicator": {}, "observations": 6741, "first_period": "2000-01-04", "last_period": "2026-12-22",
+      "last_value": 17.7698}'
 - name: fct_reer
   source: sa_insights.fct_reer
   primary_key:
@@ -3909,7 +3909,7 @@ metrics:
     as each fact's observation_count metric.
 custom_extensions:
 - vendor_name: SA_INSIGHTS
-  data: '{"generated_at": "2026-12-22T05:17:14+00:00", "document_version": "0.2.0.dev0", "series_count":
+  data: '{"generated_at": "2026-12-23T05:17:38+00:00", "document_version": "0.2.0.dev0", "series_count":
     35, "generator": "scripts/build_semantic_model.py", "note": "0.1.1 is the released shape (semantic_model
     array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema
     is unstable."}'
