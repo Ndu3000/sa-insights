@@ -3057,7 +3057,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6745, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-29\", \"last_value\": 17.8346}"
+              "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6746, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-30\", \"last_value\": 17.949}"
             }
           ]
         },
@@ -3072,7 +3072,7 @@
               "period"
             ]
           ],
-          "description": "Trade-weighted exchange rate adjusted for relative consumer prices. A rise means South African exports have become less competitive. Covers 2000-01 to 2026-09.",
+          "description": "Trade-weighted exchange rate adjusted for relative consumer prices. A rise means South African exports have become less competitive. Covers 2000-01 to 2026-10.",
           "ai_context": {
             "synonyms": [
               "real effective exchange rate",
@@ -3201,7 +3201,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"reer\", \"label\": \"Real effective exchange rate\", \"short_label\": \"Real FX rate\", \"category\": \"External Sector\", \"unit\": \"index (2022=100)\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 321, \"first_period\": \"2000-01-01\", \"last_period\": \"2026-09-01\", \"last_value\": 109.7846}"
+              "data": "{\"series_key\": \"reer\", \"label\": \"Real effective exchange rate\", \"short_label\": \"Real FX rate\", \"category\": \"External Sector\", \"unit\": \"index (2022=100)\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 322, \"first_period\": \"2000-01-01\", \"last_period\": \"2026-10-01\", \"last_value\": 109.8899}"
             }
           ]
         },
@@ -5946,7 +5946,7 @@
       "custom_extensions": [
         {
           "vendor_name": "SA_INSIGHTS",
-          "data": "{\"generated_at\": \"2026-12-30T05:17:49+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
+          "data": "{\"generated_at\": \"2026-12-31T05:17:07+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
         }
       ]
     }
