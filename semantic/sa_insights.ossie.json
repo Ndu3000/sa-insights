@@ -3057,7 +3057,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6746, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-30\", \"last_value\": 17.949}"
+              "data": "{\"series_key\": \"usd_zar\", \"label\": \"Rand per US dollar\", \"short_label\": \"Rand / USD\", \"category\": \"External Sector\", \"unit\": \"ZAR\", \"frequency\": \"D\", \"provider\": \"sarb\", \"higher_is_better\": false, \"upstream_indicator\": {}, \"observations\": 6747, \"first_period\": \"2000-01-04\", \"last_period\": \"2026-12-31\", \"last_value\": 18.0266}"
             }
           ]
         },
@@ -3216,7 +3216,7 @@
               "period"
             ]
           ],
-          "description": "Monthly value of total exports in rand millions, current prices, as published by the SARB. Rand rather than dollars so the series does not move with the exchange rate alone. Covers 2012-02 to 2026-10.",
+          "description": "Monthly value of total exports in rand millions, current prices, as published by the SARB. Rand rather than dollars so the series does not move with the exchange rate alone. Covers 2012-02 to 2026-11.",
           "ai_context": {
             "synonyms": [
               "total exports",
@@ -3346,7 +3346,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"exports_usd\", \"label\": \"Total exports\", \"short_label\": \"Exports\", \"category\": \"External Sector\", \"unit\": \"R m\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": true, \"upstream_indicator\": {}, \"observations\": 177, \"first_period\": \"2012-02-01\", \"last_period\": \"2026-10-01\", \"last_value\": 200148.0}"
+              "data": "{\"series_key\": \"exports_usd\", \"label\": \"Total exports\", \"short_label\": \"Exports\", \"category\": \"External Sector\", \"unit\": \"R m\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": true, \"upstream_indicator\": {}, \"observations\": 178, \"first_period\": \"2012-02-01\", \"last_period\": \"2026-11-01\", \"last_value\": 193407.0}"
             }
           ]
         },
@@ -3361,7 +3361,7 @@
               "period"
             ]
           ],
-          "description": "Monthly value of total imports in rand millions, current prices, as published by the SARB. Covers 2012-02 to 2026-10.",
+          "description": "Monthly value of total imports in rand millions, current prices, as published by the SARB. Covers 2012-02 to 2026-11.",
           "ai_context": {
             "synonyms": [
               "total imports",
@@ -3490,7 +3490,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"imports_usd\", \"label\": \"Total imports\", \"short_label\": \"Imports\", \"category\": \"External Sector\", \"unit\": \"R m\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 177, \"first_period\": \"2012-02-01\", \"last_period\": \"2026-10-01\", \"last_value\": 188529.0}"
+              "data": "{\"series_key\": \"imports_usd\", \"label\": \"Total imports\", \"short_label\": \"Imports\", \"category\": \"External Sector\", \"unit\": \"R m\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": null, \"upstream_indicator\": {}, \"observations\": 178, \"first_period\": \"2012-02-01\", \"last_period\": \"2026-11-01\", \"last_value\": 189976.0}"
             }
           ]
         },
@@ -3651,7 +3651,7 @@
               "period"
             ]
           ],
-          "description": "FTSE/JSE Africa all-share benchmark, as published by the SARB. Replaces the frozen IMF mirror, which stopped updating in early 2025. Covers 2007-03 to 2026-10.",
+          "description": "FTSE/JSE Africa all-share benchmark, as published by the SARB. Replaces the frozen IMF mirror, which stopped updating in early 2025. Covers 2007-03 to 2026-11.",
           "ai_context": {
             "synonyms": [
               "jse all-share index",
@@ -3784,7 +3784,7 @@
           "custom_extensions": [
             {
               "vendor_name": "SA_INSIGHTS",
-              "data": "{\"series_key\": \"equity_index\", \"label\": \"JSE all-share index\", \"short_label\": \"JSE index\", \"category\": \"Markets\", \"unit\": \"index\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": true, \"upstream_indicator\": {}, \"observations\": 236, \"first_period\": \"2007-03-01\", \"last_period\": \"2026-10-01\", \"last_value\": 192.3494}"
+              "data": "{\"series_key\": \"equity_index\", \"label\": \"JSE all-share index\", \"short_label\": \"JSE index\", \"category\": \"Markets\", \"unit\": \"index\", \"frequency\": \"M\", \"provider\": \"sarb\", \"higher_is_better\": true, \"upstream_indicator\": {}, \"observations\": 237, \"first_period\": \"2007-03-01\", \"last_period\": \"2026-11-01\", \"last_value\": 192.4063}"
             }
           ]
         },
@@ -5946,7 +5946,7 @@
       "custom_extensions": [
         {
           "vendor_name": "SA_INSIGHTS",
-          "data": "{\"generated_at\": \"2026-12-31T05:17:07+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
+          "data": "{\"generated_at\": \"2027-01-01T05:19:27+00:00\", \"document_version\": \"0.1.1\", \"series_count\": 35, \"generator\": \"scripts/build_semantic_model.py\", \"note\": \"0.1.1 is the released shape (semantic_model array). 0.2.0.dev0 is the flat draft that the published JSON Schema validates; the upstream schema is unstable.\"}"
         }
       ]
     }
